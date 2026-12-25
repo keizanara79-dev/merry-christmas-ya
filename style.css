@@ -1,0 +1,338 @@
+/* ==========================================================================
+   style.css — Merry Christmas
+   Tema: Malam Natal (Midnight Blue), cahaya hangat keemasan, elegan & cozy.
+   Tanpa tombol kontrol — hanya judul, area 3D, petunjuk teks, & status sensor.
+   ========================================================================== */
+
+:root {
+  --christmas-red: #B22222;
+  --forest-green: #145A32;
+  --gold: #D4AF37;
+  --gold-soft: #F5DC8E;
+  --snow-white: #FFFFFF;
+  --warm-cream: #FFF1D6;
+  --deep-brown: #5C3A21;
+  --midnight-blue: #101B35;
+  --midnight-deep: #060B18;
+
+  --font-script: 'Great Vibes', Georgia, 'Times New Roman', cursive;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--midnight-deep);
+  color: var(--warm-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Background Malam Natal
+   -------------------------------------------------------------------------- */
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 92% 76% at 50% 42%, #1D315E 0%, var(--midnight-blue) 48%, var(--midnight-deep) 100%);
+}
+
+.sky-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  pointer-events: none;
+}
+
+.sky-glow--warm-top {
+  width: 68vw;
+  height: 36vh;
+  top: -12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0) 72%);
+}
+
+.sky-glow--golden-center {
+  width: min(580px, 82vw);
+  height: min(580px, 82vw);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  background: radial-gradient(circle, rgba(255, 241, 214, 0.16) 0%, rgba(212, 175, 55, 0.09) 42%, rgba(16, 27, 53, 0) 72%);
+}
+
+.sky-glow--crimson-left {
+  width: 52vw;
+  height: 52vw;
+  left: -18vw;
+  bottom: -22vw;
+  background: radial-gradient(circle, rgba(178, 34, 34, 0.24) 0%, rgba(178, 34, 34, 0) 70%);
+}
+
+.sky-glow--forest-right {
+  width: 56vw;
+  height: 56vw;
+  right: -18vw;
+  bottom: -24vw;
+  background: radial-gradient(circle, rgba(20, 90, 50, 0.28) 0%, rgba(20, 90, 50, 0) 70%);
+}
+
+.stars-layer,
+.bokeh-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--snow-white);
+  box-shadow: 0 0 6px rgba(255, 241, 214, 0.85);
+  animation: twinkle var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+  will-change: opacity, transform;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.22;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 0.96;
+    transform: scale(1.2);
+  }
+}
+
+.bokeh-dot {
+  position: absolute;
+  border-radius: 50%;
+  will-change: opacity, transform;
+  animation: drift var(--drift-duration, 10s) ease-in-out var(--drift-delay, 0s) infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: var(--min-opacity, 0.16);
+  }
+  to {
+    transform: translate3d(var(--dx, 10px), var(--dy, -12px), 0) scale(1.06);
+    opacity: var(--max-opacity, 0.34);
+  }
+}
+
+.sky-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0) 42%, rgba(4, 7, 16, 0.64) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Header Judul (Merry Christmas)
+   -------------------------------------------------------------------------- */
+.page-header {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  left: 0;
+  right: 0;
+  z-index: 10;
+  text-align: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.title-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+  opacity: 0.85;
+}
+
+.ornament-line {
+  width: 38px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+}
+
+.ornament-star {
+  color: var(--gold-soft);
+  font-size: 0.72rem;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.88);
+}
+
+.app-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.45rem, 6vw, 4.1rem);
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF1D6 50%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.55));
+}
+
+/* --------------------------------------------------------------------------
+   Area Utama Snow Globe 3D
+   -------------------------------------------------------------------------- */
+.globe-container {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.globe-container.is-dragging {
+  cursor: grabbing;
+}
+
+.globe-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.fallback-message {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: min(420px, 86vw);
+  padding: 20px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(16, 27, 53, 0.94);
+  color: var(--warm-cream);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Petunjuk & Status Sensor (murni teks, tanpa tombol)
+   -------------------------------------------------------------------------- */
+.info-footer {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.gesture-hint {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(0.72rem, 1.7vw, 0.82rem);
+  letter-spacing: 0.08em;
+  color: rgba(255, 241, 214, 0.84);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+}
+
+.sensor-status {
+  max-width: min(520px, 90vw);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.68rem, 1.5vw, 0.76rem);
+  letter-spacing: 0.03em;
+  line-height: 1.45;
+  color: rgba(245, 220, 142, 0.92);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 27, 53, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   Responsivitas Smartphone & Landscape Pendek
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .page-header {
+    top: max(18px, env(safe-area-inset-top, 18px));
+  }
+
+  .ornament-line {
+    width: 24px;
+  }
+
+  .app-title {
+    font-size: clamp(2.15rem, 10vw, 3.1rem);
+  }
+
+  .info-footer {
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    gap: 5px;
+  }
+
+  .gesture-hint {
+    font-size: 0.69rem;
+    letter-spacing: 0.05em;
+  }
+
+  .sensor-status {
+    font-size: 0.65rem;
+    padding: 4px 10px;
+  }
+}
+
+@media (max-height: 580px) and (orientation: landscape) {
+  .page-header {
+    top: 8px;
+  }
+
+  .title-ornament {
+    display: none;
+  }
+
+  .app-title {
+    font-size: 2.05rem;
+  }
+
+  .info-footer {
+    bottom: 8px;
+    gap: 3px;
+  }
+
+  .gesture-hint {
+    font-size: 0.68rem;
+  }
+}
