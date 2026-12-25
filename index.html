@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101B35">
+  <title>Merry Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Malam Natal: midnight blue, cahaya hangat, bintang, dan bokeh -->
+  <div class="night-sky" aria-hidden="true">
+    <div class="sky-glow sky-glow--warm-top"></div>
+    <div class="sky-glow sky-glow--golden-center"></div>
+    <div class="sky-glow sky-glow--crimson-left"></div>
+    <div class="sky-glow sky-glow--forest-right"></div>
+    <div id="stars-layer" class="stars-layer"></div>
+    <div id="bokeh-layer" class="bokeh-layer"></div>
+    <div class="sky-vignette"></div>
+  </div>
+
+  <!-- Judul Program: hanya Merry Christmas -->
+  <header class="page-header">
+    <div class="title-ornament" aria-hidden="true">
+      <span class="ornament-line"></span>
+      <span class="ornament-star">&#10022;</span>
+      <span class="ornament-line"></span>
+    </div>
+    <h1 class="app-title">Merry Christmas</h1>
+  </header>
+
+  <!-- Area Utama Snow Globe 3D -->
+  <main id="globe-container" class="globe-container" aria-label="Merry Christmas. Geser untuk memutar dan goyangkan handphone untuk mengaktifkan salju.">
+    <canvas id="globe-canvas" class="globe-canvas"></canvas>
+    <div id="fallback-message" class="fallback-message" role="alert" hidden>
+      Visualisasi 3D tidak dapat dimuat. Pastikan library Three.js tersedia dan browser Anda mendukung WebGL.
+    </div>
+  </main>
+
+  <!-- Petunjuk Singkat & Status Sensor (murni teks, tanpa tombol kontrol) -->
+  <footer class="info-footer">
+    <p class="gesture-hint">Geser untuk memutar &middot; Goyangkan handphone untuk salju</p>
+    <p id="sensor-status" class="sensor-status" aria-live="polite" hidden></p>
+  </footer>
+
+  <!-- Library Three.js lokal (bekerja offline maupun online) -->
+  <script src="vendor/three.min.js"></script>
+  <!-- Program Utama -->
+  <script src="script.js"></script>
+</body>
+</html>
